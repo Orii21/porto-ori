@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Portfolio Miftahul Hoiri — Web Developer & System Builder. Dashboard, CMS, aplikasi kustom.">
+	<title>Miftahul Hoiri — Web Developer</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="#">Miftahul Hoiri</a>
+			<nav class="nav">
+				<a href="#about">About</a>
+				<a href="#projects">Projects</a>
+				<a href="#contact">Contact</a>
+				<a class="btn-outline" href="#contact">Hire Me</a>
+			</nav>
+			<button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+		</div>
+
+		<div class="hero container">
+			<div class="hero-left reveal">
+				<h1 class="hero-title">Membangun Website & Sistem Digital yang Andal</h1>
+				<p class="hero-sub">Saya membantu bisnis dan organisasi dengan <span id="typed">dashboard, CMS, dan aplikasi web kustom</span></p>
+				<div class="hero-actions">
+					<a class="btn-primary" href="#projects">Lihat Portofolio</a>
+					<a class="btn-ghost" href="mailto:yourmail@gmail.com">Hubungi Saya</a>
+				</div>
+			</div>
+			<div class="hero-right reveal">
+				<img alt="Foto Miftahul Hoiri" src="assets/me.jpeg" class="hero-image">
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section id="about" class="section container reveal">
+			<h2 class="section-title">Tentang Saya</h2>
+			<div class="split">
+				<div>
+					<p>Saya seorang web developer berpengalaman yang fokus membangun sistem—bukan sekadar tampilan. Saya membangun dashboard, CMS, sistem booking, dan aplikasi web menggunakan Laravel & React.</p>
+					<ul class="list">
+						<li>Desain sistem & arsitektur</li>
+						<li>Pembuatan API dan integrasi</li>
+						<li>UI/UX sederhana dan dapat dioperasikan</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Skills</h3>
+					<div class="skills">
+						<span class="chip">HTML</span>
+						<span class="chip">CSS</span>
+						<span class="chip">JavaScript</span>
+						<span class="chip">React</span>
+						<span class="chip">Laravel</span>
+						<span class="chip">MySQL</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="projects" class="section container reveal">
+			<h2 class="section-title">Proyek Pilihan</h2>
+			<div class="grid">
+				<article class="card reveal">
+					<img src="assets/stomapatch.png" alt="Ticketify" class="card-image">
+					<h3>Stomapatch</h3>
+					<p>Porfil produk stomapatch yang menampilkan informasi terkait produk stomapatch</p>
+					<a class="card-cta" href="https://stomapatch.id/">Lihat Kasus</a>
+				</article>
+
+				<article class="card reveal">
+					<img src="assets/kopma.png" alt="Kopma CMS" class="card-image">
+					<h3>Kopma Unhas</h3>
+					<p>Platform organisasi dengan sistem tulisan kader dan panel admin untuk manajemen konten.</p>
+					<a class="card-cta" href="https://kopmauh.com/">Lihat Kasus</a>
+				</article>
+			</div>
+		</section>
+
+		<section id="contact" class="section container reveal">
+			<h2 class="section-title">Kontak</h2>
+			<div class="split">
+				<div>
+					<p>Ingin membangun sesuatu bersama? Kirim email atau hubungi lewat WhatsApp.</p>
+					<p><strong>Email:</strong> <a href="mailto:hoirimiftahul21@gmail.com">yourmail@gmail.com</a></p>
+					<p><strong>WhatsApp:</strong> <a href="https://wa.me/6282282042522">+62 8xxxxxxx</a></p>
+				</div>
+				<form class="contact-form" action="mailto:hoirimiftahul21@gmail.com" method="post" enctype="text/plain">
+					<label>Nama<input type="text" name="name" required></label>
+					<label>Email<input type="email" name="email" required></label>
+					<label>Pesan<textarea name="message" rows="4" required></textarea></label>
+					<div class="form-actions">
+						<button type="submit" class="btn-primary">Kirim</button>
+					</div>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>© 2026 Miftahul Hoiri — Built with care.</p>
+		</div>
+	</footer>
+
+	<script>
+		// Simple nav toggle for small screens
+		const btn = document.querySelector('.nav-toggle');
+		const nav = document.querySelector('.nav');
+		btn && btn.addEventListener('click', ()=> nav.classList.toggle('open'));
+
+		// Reveal-on-scroll (intersection observer)
+		const reveals = document.querySelectorAll('.reveal');
+		const observer = new IntersectionObserver((entries)=>{
+			entries.forEach((entry)=>{
+				if(entry.isIntersecting){
+					entry.target.classList.add('visible');
+					observer.unobserve(entry.target);
+				}
+			});
+		},{threshold:0.15});
+		reveals.forEach((r,i)=>{ r.style.transitionDelay = (i*80)+'ms'; observer.observe(r) });
+
+		// Simple typewriter (rotating words)
+		const typedEl = document.getElementById('typed');
+		const words = ['dashboard', 'CMS', 'aplikasi web kustom'];
+		let wIndex=0, cIndex=0, typing=true;
+		function typeLoop(){
+			const word = words[wIndex];
+			if(typing){
+				typedEl.textContent = word.slice(0, cIndex+1);
+				cIndex++;
+				if(cIndex===word.length){typing=false;setTimeout(typeLoop,1200);return}
+			}else{
+				typedEl.textContent = word.slice(0,cIndex-1);
+				cIndex--;
+				if(cIndex===0){typing=true;wIndex=(wIndex+1)%words.length;setTimeout(typeLoop,200);return}
+			}
+			setTimeout(typeLoop,120);
+		}
+		setTimeout(typeLoop,600);
+	</script>
+
+</body>
+</html>

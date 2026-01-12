@@ -1,0 +1,24 @@
+# Node
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Env
+.env
+
+# VS Code
+.vscode/
+
+# Build artifacts
+dist/
+build/
+
+# Ignore assets that might be large (adjust if you keep them)
+assets/*.psd
+assets/*.ai
